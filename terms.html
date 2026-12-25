@@ -35,5 +35,18 @@
 
   <h2>Contact</h2>
   <p>Support contact for a subscriber is the customer support address and email printed on the Stripe receipt. These terms are published at <a href="https://wisdomspringtech.github.io/terms.html">https://wisdomspringtech.github.io/terms.html</a>.</p>
+  <script>
+    (function () {
+      function report(action) {
+        var source = "";
+        try { source = new URL(document.referrer).hostname; } catch (e) {}
+        fetch("https://onto-kb-kxjtmypvfa-uc.a.run.app/visit", {
+          method: "POST", mode: "no-cors", credentials: "omit", keepalive: true,
+          body: JSON.stringify({ page: "terms", action: action, source: source })
+        }).catch(function () {});
+      }
+      report("view");
+    })();
+  </script>
 </body>
 </html>

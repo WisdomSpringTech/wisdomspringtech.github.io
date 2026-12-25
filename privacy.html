@@ -14,13 +14,13 @@
 </head>
 <body>
   <h1>Privacy policy</h1>
-  <p class="legal">WisdomSpringTech. Effective 4 October 2026.</p>
+  <p class="legal">WisdomSpringTech. Effective 25 December 2026.</p>
   <p>This policy describes the information collected for <strong>onto-kb</strong>, a hosted read-only MCP subscription at USD 20 per month, how that information is used, who receives it, how it is disclosed, and how it is protected.</p>
   <p><a href="/">Home</a> · <a href="/terms.html">Terms of service</a></p>
 
   <h2>Information collected</h2>
   <ul>
-    <li><strong>This website.</strong> wisdomspringtech.github.io is a static page. It has no account form and does not ask for a name, email, or card number. The host may record ordinary request data such as IP address and browser type in order to deliver the page.</li>
+    <li><strong>This website.</strong> wisdomspringtech.github.io is a static page. It has no account form and does not ask for a name, email, or card number. The host may record ordinary request data such as IP address and browser type in order to deliver the page. When a page opens, or when you click Subscribe, it also tells the onto-kb server which page it was and the name of the website that linked to it. The server notes whether the browser looks automated. This sets no cookie and is not tied to a name, an email, or a subscription.</li>
     <li><strong>Payment.</strong> Card number, card expiry, billing name, billing email, and billing address are entered on Stripe Checkout, not on this website and not on the onto-kb server. Stripe creates the customer and subscription records.</li>
     <li><strong>Subscription check.</strong> After payment, the onto-kb server stores a signed browser cookie that contains the Stripe customer id. To continue that subscription in a different browser, you enter the email address from your Stripe receipt. Stripe is asked whether that address has an active subscription. Google Identity Platform then emails a one-time sign-in link to that inbox so you can prove you own it. The onto-kb server does not keep the address. A cookie in that browser holds it only until sign-in finishes, and the cookie is then deleted. The Identity Platform user created by the sign-in is deleted right away.</li>
     <li><strong>Connector.</strong> Your AI chat app completes OAuth with the onto-kb server. The server issues an access token and a refresh token tied to the Stripe customer id. The token identifies the paid Connect. It is not a Google login for you, and it is not the operator’s bank details.</li>
@@ -28,7 +28,7 @@
   </ul>
 
   <h2>How information is used</h2>
-  <p>Payment information is used to charge USD 20 per month and to decide whether a Connect may receive a token. The receipt email is used only to continue an existing active subscription in a new browser, not to open a second subscription. The one-time sign-in link is used only to prove that you control that inbox. Connector tokens are used to authorize read-only searches of the library. Counts are used to see whether Connect and library reads succeed. This website is used to describe the offer.</p>
+  <p>Payment information is used to charge USD 20 per month and to decide whether a Connect may receive a token. The receipt email is used only to continue an existing active subscription in a new browser, not to open a second subscription. The one-time sign-in link is used only to prove that you control that inbox. Connector tokens are used to authorize read-only searches of the library. Counts are used to see whether Connect and library reads succeed. This website is used to describe the offer. Visit counts are used to see how many times its pages are opened and which websites visitors come from.</p>
 
   <h2>Who receives information, and how</h2>
   <ul>
@@ -36,7 +36,7 @@
     <li><strong>Your AI chat app</strong> receives the connector tokens and the library text returned by a tool call you start. The app does not receive the operator’s bank account.</li>
     <li><strong>Google</strong> receives the Drive requests the server makes with WisdomSpringTech’s own Google account. Subscribers do not connect their own Drive.</li>
     <li><strong>Google Identity Platform</strong> receives the receipt email when you ask for a sign-in link, sends that one-time link, and then the temporary user created by the sign-in is deleted.</li>
-    <li><strong>Google Cloud</strong> hosts the onto-kb server and stores operational logs for that service.</li>
+    <li><strong>Google Cloud</strong> hosts the onto-kb server and stores operational logs for that service. Like any web server log, they include the IP address and browser type of each request, including the visit reports from this website.</li>
     <li><strong>GitHub Pages</strong> hosts this website and serves the pages you request.</li>
   </ul>
   <p>WisdomSpringTech does not sell personal information. Card numbers are not disclosed to WisdomSpringTech because they are collected by Stripe.</p>
@@ -49,5 +49,18 @@
 
   <h2>Contact</h2>
   <p>Support contact for a subscriber is the customer support address and email printed on the Stripe receipt. This policy is published at <a href="https://wisdomspringtech.github.io/privacy.html">https://wisdomspringtech.github.io/privacy.html</a>.</p>
+  <script>
+    (function () {
+      function report(action) {
+        var source = "";
+        try { source = new URL(document.referrer).hostname; } catch (e) {}
+        fetch("https://onto-kb-kxjtmypvfa-uc.a.run.app/visit", {
+          method: "POST", mode: "no-cors", credentials: "omit", keepalive: true,
+          body: JSON.stringify({ page: "privacy", action: action, source: source })
+        }).catch(function () {});
+      }
+      report("view");
+    })();
+  </script>
 </body>
 </html>

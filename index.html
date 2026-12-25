@@ -35,5 +35,19 @@
   <p>You can set up the MCP connector in your AI chat app only after payment. An AI chat app that already finished Connect keeps working while the subscription is active. That does not send an email and does not charge you again. To continue the same subscription in a different browser, enter the email on your Stripe receipt. Google emails a one-time sign-in link to that inbox. Opening the link does not start a second subscription. Connector setup is not available before payment.</p>
   <p><a href="https://onto-kb-kxjtmypvfa-uc.a.run.app/subscribe">Subscribe — USD 20 per month</a></p>
   <p><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms of service</a></p>
+  <script>
+    (function () {
+      function report(action) {
+        var source = "";
+        try { source = new URL(document.referrer).hostname; } catch (e) {}
+        fetch("https://onto-kb-kxjtmypvfa-uc.a.run.app/visit", {
+          method: "POST", mode: "no-cors", credentials: "omit", keepalive: true,
+          body: JSON.stringify({ page: "home", action: action, source: source })
+        }).catch(function () {});
+      }
+      report("view");
+      document.querySelector('a[href$="/subscribe"]').addEventListener("click", function () { report("subscribe_click"); });
+    })();
+  </script>
 </body>
 </html>
